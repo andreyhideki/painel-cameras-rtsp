@@ -1,0 +1,12 @@
+# Saídas do build
+build/
+dist/
+*.idsig
+
+# Senha da chave de assinatura (modelo em .env.example)
+.env
+
+# Chave de assinatura: fica só no PC (guarde uma cópia em local seguro)
+keystore/
+*.keystore
+*.jks

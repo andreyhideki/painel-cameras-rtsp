@@ -1,0 +1,9 @@
+# Mantém as actions do workflow atualizadas (fixadas por SHA) com PRs automáticos.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
