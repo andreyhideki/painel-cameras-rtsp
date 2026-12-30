@@ -59,6 +59,7 @@ Funciona no **Android 4.4 (API 19) ou mais novo**.
 painelCameraRTSP/
 ├─ build.ps1                  # script de build (sem Gradle)
 ├─ README.md
+├─ LICENSE                    # licença MIT
 ├─ .env.example               # modelo do .env (senha da chave)
 ├─ .github/workflows/
 │  └─ build-apk.yml           # GitHub Actions: gera o APK a cada PR mergeado na main
@@ -232,3 +233,8 @@ adb logcat -s PainelRtspProxy:* MyHandler:* ARTSPConnection:*
 - `câmera não ofereceu autenticação Digest` → a câmera só aceita Basic (recusado por segurança).
 - `ECONNREFUSED` ou nenhuma resposta → câmera fora do ar ou com o RTSP bloqueado temporariamente
   (aguarde alguns minutos ou reinicie a câmera).
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE): uso, modificação e redistribuição livres, inclusive comerciais,
+mantendo o aviso de copyright. O software é fornecido sem garantias.
