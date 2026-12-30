@@ -260,10 +260,10 @@ public class MainActivity extends Activity {
         glp.setMargins(gp, gp, gp, gp);
         frame.addView(gear, glp);
 
-        // Bateria do aparelho (canto superior esquerdo).
+        // Bateria do aparelho no canto inferior direito: no superior esquerdo as câmeras gravam data e hora.
         batteryChip = chip(batteryText);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT);
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.RIGHT);
         blp.setMargins(gp, gp, gp, gp);
         frame.addView(batteryChip, blp);
 
