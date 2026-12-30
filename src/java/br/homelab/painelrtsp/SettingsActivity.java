@@ -2,6 +2,8 @@ package br.homelab.painelrtsp;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.View;
@@ -39,6 +41,9 @@ public class SettingsActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, pad, pad, pad);
+
+        box.addView(note("Versão instalada: " + version()
+                + "\nVersão mais recente: github.com/andreyhideki/painel-cameras-rtsp/releases"));
 
         // ---- Câmeras
         box.addView(title("Câmeras"));
@@ -127,6 +132,16 @@ public class SettingsActivity extends Activity {
                 finish();
             }
         });
+    }
+
+    /** Versão do APK instalado, ex.: "1.0.2 (código 2)". */
+    private String version() {
+        try {
+            PackageInfo p = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return p.versionName + " (código " + p.versionCode + ")";
+        } catch (PackageManager.NameNotFoundException e) {
+            return "desconhecida";
+        }
     }
 
     private TextView title(String text) {

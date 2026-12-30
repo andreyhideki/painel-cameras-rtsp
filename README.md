@@ -18,6 +18,7 @@ Funciona no **Android 4.4 (API 19) ou mais novo**.
 **Informações na tela**
 - **Resolução e qualidade** de cada câmera ao lado do nome, ex.: `Câmera 1 · 1280×720 (HD)`.
 - **Bateria do aparelho** (canto inferior direito): percentual e se está carregando, carregada ou fora do carregador.
+- **Versão instalada:** no topo da tela **⚙ Configurar**, para comparar com a aba *Releases* do repositório.
 
 **Gestos no painel**
 | Gesto | Ação |
