@@ -15,6 +15,10 @@ Funciona no **Android 4.4 (API 19) ou mais novo**.
   (2 = lado a lado, 3 = duas em cima e uma centralizada, 4 = 2 × 2).
 - Se houver mais câmeras do que o layout comporta, elas são divididas em **páginas**.
 
+**Informações na tela**
+- **Resolução e qualidade** de cada câmera ao lado do nome, ex.: `Câmera 1 · 1280×720 (HD)`.
+- **Bateria do aparelho:** percentual e se está carregando, carregada ou fora do carregador.
+
 **Gestos no painel**
 | Gesto | Ação |
 |---|---|
@@ -56,7 +60,7 @@ Funciona no **Android 4.4 (API 19) ou mais novo**.
 ## Estrutura do projeto
 
 ```
-painelCameraRTSP/
+painel-cameras-rtsp/
 ├─ build.ps1                  # script de build (sem Gradle)
 ├─ README.md
 ├─ LICENSE                    # licença MIT
