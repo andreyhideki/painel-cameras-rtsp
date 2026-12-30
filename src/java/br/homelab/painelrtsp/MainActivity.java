@@ -115,13 +115,33 @@ public class MainActivity extends Activity {
             int level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
             int scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
             int status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+            int plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
             if (level < 0 || scale <= 0) return;
-            boolean charging = status == BatteryManager.BATTERY_STATUS_CHARGING
-                    || status == BatteryManager.BATTERY_STATUS_FULL;
-            batteryText = (charging ? "Carregando " : "Bateria ") + (level * 100 / scale) + "%";
+            batteryText = "Bateria " + (level * 100 / scale) + "% · " + chargeState(status, plugged != 0);
             if (batteryChip != null) batteryChip.setText(batteryText);
         }
     };
+
+    private static String chargeState(int status, boolean plugged) {
+        if (status == BatteryManager.BATTERY_STATUS_CHARGING) return "Carregando";
+        if (plugged && status == BatteryManager.BATTERY_STATUS_FULL) return "Carregada";
+        // Ex.: porta USB fraca demais para carregar com a tela ligada.
+        return plugged ? "Conectada, sem carregar" : "Não está carregando";
+    }
+
+    /** Resolução e qualidade do vídeo, ex.: "1280×720 (HD)"; "" se ainda não for conhecida. */
+    private static String resolution(int w, int h) {
+        if (w <= 0 || h <= 0) return "";
+        int lines = Math.min(w, h);
+        String quality = lines >= 2160 ? "4K" : lines >= 1440 ? "Quad HD" : lines >= 1080 ? "Full HD"
+                : lines >= 720 ? "HD" : "SD";
+        return w + "×" + h + " (" + quality + ")";
+    }
+
+    private static String cameraLabel(String name, MediaPlayer mp) {
+        String res = resolution(mp.getVideoWidth(), mp.getVideoHeight());
+        return res.length() == 0 ? name : name + " · " + res;
+    }
 
     @Override
     protected void onPause() {
@@ -240,10 +260,10 @@ public class MainActivity extends Activity {
         glp.setMargins(gp, gp, gp, gp);
         frame.addView(gear, glp);
 
-        // Bateria do aparelho (canto superior esquerdo).
+        // Bateria do aparelho no canto inferior direito: no superior esquerdo as câmeras gravam data e hora.
         batteryChip = chip(batteryText);
         FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT);
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.RIGHT);
         blp.setMargins(gp, gp, gp, gp);
         frame.addView(batteryChip, blp);
 
@@ -408,8 +428,19 @@ public class MainActivity extends Activity {
             @Override
             public void onPrepared(MediaPlayer mp) {
                 camFails[cam] = 0;
-                labels[i].setText(name);
+                labels[i].setText(cameraLabel(name, mp));
                 v.start();
+            }
+        });
+        // Em RTSP o tamanho pode só ser conhecido no primeiro quadro. Não usar setOnVideoSizeChangedListener:
+        // substituiria o listener interno com que o VideoView ajusta o vídeo à célula.
+        v.setOnInfoListener(new MediaPlayer.OnInfoListener() {
+            @Override
+            public boolean onInfo(MediaPlayer mp, int what, int extra) {
+                if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START && i < labels.length && views[i] == v) {
+                    labels[i].setText(cameraLabel(name, mp));
+                }
+                return false;
             }
         });
         v.setOnErrorListener(new MediaPlayer.OnErrorListener() {
